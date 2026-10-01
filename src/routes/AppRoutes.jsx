@@ -33,6 +33,7 @@ export function AppRoutes() {
       />
       <Route path="/auth/register" element={<Register />} />
       <Route path="/auth/login" element={<Login />} />
+      <Route path="/auth/callback" element={<p>Connexion en cours…</p>} />
       <Route
         path="dashboard"
         element={

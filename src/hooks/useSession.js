@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { API_URL } from "../utils/constants";
 import { useDispatch } from "react-redux";
 import { login, setLoader, setNoSession } from "../features/authSlice";
+import { apiFetch, getAccessToken, handleLoginCallback } from "../auth/oidc";
 
 const LS_THEME = "pb_theme";
 
@@ -14,24 +15,25 @@ export function useSession() {
     document.documentElement.setAttribute("data-theme", theme);
     dispatch(setLoader(true));
 
-    const response = await fetch(`${API_URL}/auth/session`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      credentials: "include",
-    });
-
-    const resJSON = await response.json();
-    if (resJSON?.user?.id) {
-      dispatch(login(resJSON.user));
-      document.documentElement.setAttribute("data-theme", resJSON.user.theme);
-      localStorage.setItem(LS_THEME, resJSON.user.theme);
-    } else {
+    try {
+      await handleLoginCallback();
+      if (!await getAccessToken()) {
+        dispatch(setNoSession(true));
+        return;
+      }
+      const response = await apiFetch(`${API_URL}/auth/session`);
+      const resJSON = response.ok ? await response.json() : null;
+      if (resJSON?.user?.id) {
+        dispatch(login(resJSON.user));
+        document.documentElement.setAttribute("data-theme", resJSON.user.theme);
+        localStorage.setItem(LS_THEME, resJSON.user.theme);
+      } else dispatch(setNoSession(true));
+    } catch (error) {
+      console.error("Erreur de session Zitadel:", error);
       dispatch(setNoSession(true));
+    } finally {
+      dispatch(setLoader(false));
     }
-
-    dispatch(setLoader(false));
   };
 
   useEffect(() => {

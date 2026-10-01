@@ -3,7 +3,10 @@ import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux"
 import store from "./app/store.js";
 import App from "./App.jsx";
+import { installApiAuthInterceptor } from "./auth/oidc.js";
 import "./assets/style/scss/App.scss";
+
+installApiAuthInterceptor();
 
 createRoot(document.getElementById("root")).render(
   <Provider store={store}>

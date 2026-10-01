@@ -2,9 +2,10 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 
-import { API_URL, URL_MEDIAS } from "../utils/constants";
+import { URL_MEDIAS } from "../utils/constants";
 import { toggleMenu } from "../features/menuSlice";
 import { logout } from "../features/authSlice";
+import { logoutFromZitadel } from "../auth/oidc";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import styles from "../assets/style/scss/Layout.module.scss";
@@ -39,18 +40,13 @@ export function Header() {
 
   // Fonction pour gérer la déconnexion
   async function handleLogout() {
-    const response = await fetch(`${API_URL}/auth/logout`, {
-      method: "POST",
-      credentials: "include",
-    });
-    if (response.ok) {
-      dispatch(logout());
-      const isMobile = window.innerWidth < 768;
-      if (isMobile) {
-        dispatch(toggleMenu());
-      }
-      navigate("/");
+    dispatch(logout());
+    const isMobile = window.innerWidth < 768;
+    if (isMobile) {
+      dispatch(toggleMenu());
     }
+    navigate("/");
+    logoutFromZitadel();
   }
 
   // Fonction pour gérer l'ouverture et la fermeture du menu

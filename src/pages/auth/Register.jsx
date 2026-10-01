@@ -4,6 +4,8 @@ import { useState } from "react";
 
 import { API_URL } from "../../utils/constants";
 import { useTitle } from "../../hooks/useTitle";
+import { apiFetch } from "../../auth/oidc";
+import { solveRegistrationChallenge } from "../../auth/proofOfWork";
 
 import styles from "../../assets/style/scss/Auth.module.scss";
 
@@ -48,28 +50,31 @@ export function Register() {
     e.preventDefault();
     try {
       if (isPseudoValid && isEmailValid && isPasswordValid) {
-        const response = await fetch(`${API_URL}/auth/register`, {
+        const challengeResponse = await apiFetch(`${API_URL}/auth/registration-challenge`);
+        if (!challengeResponse.ok) throw new Error("Impossible de préparer l'inscription.");
+        const challenge = await challengeResponse.json();
+        const number = await solveRegistrationChallenge(challenge);
+        const response = await apiFetch(`${API_URL}/auth/register`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ pseudo, email, password }),
+          body: JSON.stringify({ pseudo, email, password, altcha: { signature: challenge.signature || challenge.challenge, number } }),
         });
 
-        const resJSON = await response.json();
+        const resJSON = await response.json().catch(() => ({}));
 
-        if (response.ok) {
-          setMessage(resJSON.msg);
-          toast.success(
-            "Compte créé avec succès. Vous pouvez maintenant vous connecter."
-          );
+        if (response.status === 202) {
+          setMessage(resJSON.msg || "Vérifiez votre adresse e-mail pour terminer l'inscription.");
+          toast.info("Zitadel vous a envoyé les instructions de vérification.");
           navigate("/auth/login");
           return;
         }
-        setMessage(resJSON.errors);
+        setMessage(resJSON.errors || resJSON.message || "Inscription impossible.");
       }
     } catch (error) {
       console.error(error);
+      setMessage(error.message || "Inscription impossible.");
     }
   }
 
