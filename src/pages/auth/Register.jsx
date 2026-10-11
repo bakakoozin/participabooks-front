@@ -11,7 +11,7 @@ import styles from "../../assets/style/scss/Auth.module.scss";
 
 const pseudoRegex = /^[a-zA-Z0-9_]{3,}$/; // Au moins 3 caractères, lettres, chiffres et underscores
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Format d'email basique
-const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/; // Au moins 8 caractères, une lettre et un chiffre
+const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S{8,}$/; // Au moins 8 caractères, une lettre, un chiffre et un symbole
 
 export function Register() {
   const [pseudo, setPseudo] = useState("");
@@ -129,8 +129,8 @@ export function Register() {
           />
           {!isPasswordValid && password && (
             <p className={styles.authAlert}>
-              Le mot de passe doit contenir au moins 8 caractères, une lettre et
-              un chiffre.
+              Le mot de passe doit contenir au moins 8 caractères, une lettre,
+              un chiffre et un symbole.
             </p>
           )}
           <button className={styles.btn} type="submit">

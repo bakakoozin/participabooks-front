@@ -55,9 +55,10 @@ export async function startLogin() {
   if (!configured()) throw new Error("Zitadel n'est pas configuré.");
   const state = random();
   const verifier = random() + random();
+  const currentPath = `${window.location.pathname}${window.location.search}`;
   sessionStorage.setItem(key("state"), state);
   sessionStorage.setItem(key("verifier"), verifier);
-  sessionStorage.setItem(key("return_to"), `${window.location.pathname}${window.location.search}`);
+  sessionStorage.setItem(key("return_to"), currentPath === "/auth/login" ? "/" : currentPath);
   const params = new URLSearchParams({
     client_id: clientId,
     redirect_uri: redirectUri,

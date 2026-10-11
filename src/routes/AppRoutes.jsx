@@ -13,6 +13,7 @@ import { Register } from "../pages/auth/Register";
 import { NotFound } from "../pages/NotFound";
 import { Shelf } from "../pages/user/Shelf";
 import { Login } from "../pages/auth/Login";
+import { EmailVerified } from "../pages/auth/EmailVerified";
 import { Legal } from "../pages/Legal";
 import { Home } from "../pages/Home";
 import { Work } from "../pages/Work";
@@ -33,6 +34,7 @@ export function AppRoutes() {
       />
       <Route path="/auth/register" element={<Register />} />
       <Route path="/auth/login" element={<Login />} />
+      <Route path="/auth/email-verified" element={<EmailVerified />} />
       <Route path="/auth/callback" element={<p>Connexion en cours…</p>} />
       <Route
         path="dashboard"
