@@ -1,0 +1,207 @@
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+:root {
+  --page-bg-overlay: rgba(0, 0, 0, 0);
+  --btnAuthor-bg: rgba(167, 155, 90, 0.6);
+  --btnCancel-bg: rgba(133, 117, 84, 0.6);
+  --btnAdd-bg: rgba(96, 131, 94, 0.6);
+  --btnEdit-bg: rgba(242, 153, 102, 0.6);
+  --bg-color: #4b5e5b;
+  --layout-bg-color: rgba(75, 94, 91, 0.85);
+  --elements-bg-color: rgba(75, 94, 91, 0.4);
+  --hover-pagination-color: rgba(92, 95, 95, 0.1);
+  --brown-color: #593f42;
+  --btnAlert-bg: rgba(242, 76, 61, 0.6);
+  --disconnectHover-color: rgba(223, 43, 26, 0.6);
+  --disconnect-color: rgba(242, 76, 61, 0.8);
+  --btnAlertHover-color: rgba(117, 37, 30, 0.925);
+  --dark-text-color: rgba(42, 39, 39, 0.8);
+  --dark-text-color-footer: rgb(30, 29, 29);
+  --dark-text-color-active:rgba(42, 39, 39, 0.5);
+  --secondary-text-color: #f4f4f4;
+  --search-bg-color: rgba(244, 244, 244, 0.5);
+  --layout-border-color: #2b3634;
+  --card-shadow: 0 3px 5px rgba(0, 0, 0, 0.5);
+  --button-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+  --form-shadow: inset 1px 1px 7px rgba(0, 0, 0, 0.5);
+  --search-shadow-focus: inset 1px 1px 3px #2b3634;
+  --form-shadow-focus: inset 1px 1px 7px #bdbf73;
+  --avatar-shadow: 1px 1px 10px #593f42;
+}
+
+[data-theme=sombre] {
+  --page-bg-overlay: rgba(0, 0, 0, 0.38);
+  --bg-color: #1a1f1e;
+  --layout-bg-color: rgba(26, 31, 30, 0.95);
+  --elements-bg-color: rgba(45, 55, 52, 0.6);
+  --brown-color: #e8ddd5;
+  --dark-text-color: rgba(232, 221, 213, 0.9);
+  --dark-text-color-footer: rgb(200, 190, 180);
+  --dark-text-color-active: rgba(232, 221, 213, 0.6);
+  --secondary-text-color: #b8c4c1;
+  --btnAuthor-bg: rgba(189, 171, 102, 0.7);
+  --btnCancel-bg: rgba(150, 130, 95, 0.7);
+  --btnAdd-bg: rgba(108, 148, 106, 0.7);
+  --btnEdit-bg: rgba(255, 165, 115, 0.7);
+  --btnAlert-bg: rgba(117, 40, 33, 0.925);
+  --disconnect-color: rgba(255, 100, 85, 0.7);
+  --btnAlertHover-color: rgba(117, 40, 33, 0.925);
+  --disconnectHover-color: rgba(255, 100, 85, 0.85);
+  --search-bg-color: rgba(60, 75, 72, 0.8);
+  --hover-pagination-color: rgba(80, 90, 87, 0.3);
+  --layout-border-color: #3a4542;
+  --card-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+  --button-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+  --form-shadow: inset 1px 1px 8px rgba(0, 0, 0, 0.4);
+  --search-shadow-focus: inset 1px 1px 4px #3a4542;
+  --form-shadow-focus: inset 1px 1px 8px rgba(189, 171, 102, 0.3);
+  --avatar-shadow: 2px 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.mainContainer {
+  padding-top: 8vh;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.mainContainer h2 {
+  background-color: var(--elements-bg-color);
+  border-radius: 1px;
+  border: 1px solid var(--layout-bg-color);
+  box-shadow: var(--card-shadow);
+  text-align: center;
+  padding: 1rem;
+}
+.mainContainer .searchControls {
+  display: flex;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.mainContainer .searchControls input[type=text] {
+  padding: 0.5rem;
+  border: 1px solid var(--layout-bg-color);
+  border-radius: 2px;
+  box-shadow: var(--button-shadow);
+  color: var(--brown-color);
+  background-color: var(--search-bg-color);
+  font-size: 1rem;
+  flex: 1;
+  max-width: 300px;
+}
+.mainContainer .searchControls input[type=text]:focus {
+  outline: none;
+  border-color: var(--green-color);
+  box-shadow: 0 0 0 2px var(--button-shadow);
+}
+.mainContainer .searchControls .hiddenLabel {
+  position: absolute;
+  width: 1px;
+  overflow: hidden;
+}
+.mainContainer .searchControls button {
+  padding: 0.5rem 1rem;
+  background-color: var(--btnAuthor-bg);
+  color: var(--layout-bg-color);
+  border: 1px solid var(--layout-bg-color);
+  border-radius: 2px;
+  box-shadow: var(--button-shadow);
+  font-size: 1rem;
+}
+.mainContainer .hideMobile {
+  display: none;
+}
+.mainContainer .userTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+.mainContainer .userTable th,
+.mainContainer .userTable td {
+  border: 1px solid var(--layout-bg-color);
+  color: var(--dark-text-color);
+  padding: 0.75rem;
+  text-align: left;
+}
+.mainContainer .userTable th {
+  background-color: var(--layout-bg-color);
+  color: var(--secondary-text-color);
+}
+.mainContainer .userTable tbody {
+  background-color: var(--elements-bg-color);
+}
+.mainContainer .userTable select {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--layout-bg-color);
+  border-radius: 2px;
+  box-shadow: var(--button-shadow);
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--dark-text-color);
+  background-color: var(--search-bg-color);
+}
+.mainContainer .userTable select:focus {
+  outline: none;
+  border-color: var(--green-color);
+}
+.mainContainer .userTable i {
+  color: var(--dark-text-color);
+}
+.mainContainer .userTable .actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.mainContainer .userTable .actions button {
+  padding: 0.5rem 1rem;
+  background-color: var(--btnAlert-bg);
+  color: var(--secondary-text-color);
+  border: 1px solid var(--layout-bg-color);
+  border-radius: 2px;
+  box-shadow: var(--button-shadow);
+  font-size: 1.2rem;
+}
+.mainContainer .loading,
+.mainContainer .message {
+  margin-top: 30rem;
+}
+
+@media screen and (min-width: 768px) {
+  .mainContainer {
+    padding-top: 10vh;
+    margin: auto;
+  }
+  .mainContainer .userTable {
+    font-size: 1.6rem;
+  }
+  .mainContainer .hideMobile {
+    display: table-cell;
+  }
+}
+@media screen and (min-width: 1024px) {
+  .mainContainer {
+    padding-top: 9vh;
+    width: 60%;
+  }
+  .mainContainer button {
+    cursor: pointer;
+  }
+  .mainContainer button:hover {
+    background-color: transparent;
+    color: var(--layout-bg-color);
+  }
+  .mainContainer .actions button {
+    cursor: pointer;
+  }
+  .mainContainer .actions button:hover {
+    background-color: transparent;
+    border: 1px solid var(--btnAlertHover-color);
+    color: var(--btnAlertHover-color);
+  }
+  .mainContainer select {
+    cursor: pointer;
+  }
+  .mainContainer select:hover {
+    outline: none;
+    background-color: var(--green-color);
+    border-color: var(--green-color);
+  }
+}

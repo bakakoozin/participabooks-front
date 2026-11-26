@@ -5,7 +5,7 @@ import { useState } from "react";
 import { updateAvatar } from "../features/authSlice";
 import { API_URL } from "../utils/constants";
 
-import styles from "../assets/style/scss/Dashboard.module.scss";
+import styles from "../assets/style/css/Dashboard.module.css";
 
 export function FormAvatar() {
   const dispatch = useDispatch();

@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
-import styles from "../../assets/style/scss/Button.module.scss";
+import styles from "../../assets/style/css/Button.module.css";
 
 const ButtonReturn = () => {
   const Navigate = useNavigate();

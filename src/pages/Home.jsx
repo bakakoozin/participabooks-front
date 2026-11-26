@@ -12,7 +12,7 @@ import { AuthorsList } from "../components/AuthorsList";
 import { Pagination } from "../components/Pagination";
 import { Img } from "../components/Img";
 
-import styles from "../assets/style/scss/Library.module.scss";
+import styles from "../assets/style/css/Library.module.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPenToSquare } from "@fortawesome/free-solid-svg-icons";
 

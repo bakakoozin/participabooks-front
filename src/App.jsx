@@ -9,7 +9,7 @@ import { AppRoutes } from "./routes/AppRoutes";
 import { Header } from "./layout/Header";
 import { Footer } from "./layout/Footer";
 
-import styles from "./assets/style/scss/Layout.module.scss";
+import styles from "./assets/style/css/Layout.module.css";
 
 function App() {
   const location = useLocation();

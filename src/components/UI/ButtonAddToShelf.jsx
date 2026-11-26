@@ -4,7 +4,7 @@ import PropTypes from "prop-types";
 
 import { API_URL } from "../../utils/constants";
 
-import styles from "../../assets/style/scss/Button.module.scss";
+import styles from "../../assets/style/css/Button.module.css";
 
 const ButtonAddToShelf = ({ item, type, ariaLabel }) => {
   const { isLogged, infos } = useSelector((state) => state.auth);

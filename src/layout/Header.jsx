@@ -8,7 +8,7 @@ import { logout } from "../features/authSlice";
 import { logoutFromZitadel } from "../auth/oidc";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import styles from "../assets/style/scss/Layout.module.scss";
+import styles from "../assets/style/css/Layout.module.css";
 import {
   faBars,
   faXmark,

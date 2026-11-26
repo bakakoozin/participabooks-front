@@ -1,0 +1,283 @@
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+:root {
+  --page-bg-overlay: rgba(0, 0, 0, 0);
+  --btnAuthor-bg: rgba(167, 155, 90, 0.6);
+  --btnCancel-bg: rgba(133, 117, 84, 0.6);
+  --btnAdd-bg: rgba(96, 131, 94, 0.6);
+  --btnEdit-bg: rgba(242, 153, 102, 0.6);
+  --bg-color: #4b5e5b;
+  --layout-bg-color: rgba(75, 94, 91, 0.85);
+  --elements-bg-color: rgba(75, 94, 91, 0.4);
+  --hover-pagination-color: rgba(92, 95, 95, 0.1);
+  --brown-color: #593f42;
+  --btnAlert-bg: rgba(242, 76, 61, 0.6);
+  --disconnectHover-color: rgba(223, 43, 26, 0.6);
+  --disconnect-color: rgba(242, 76, 61, 0.8);
+  --btnAlertHover-color: rgba(117, 37, 30, 0.925);
+  --dark-text-color: rgba(42, 39, 39, 0.8);
+  --dark-text-color-footer: rgb(30, 29, 29);
+  --dark-text-color-active:rgba(42, 39, 39, 0.5);
+  --secondary-text-color: #f4f4f4;
+  --search-bg-color: rgba(244, 244, 244, 0.5);
+  --layout-border-color: #2b3634;
+  --card-shadow: 0 3px 5px rgba(0, 0, 0, 0.5);
+  --button-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+  --form-shadow: inset 1px 1px 7px rgba(0, 0, 0, 0.5);
+  --search-shadow-focus: inset 1px 1px 3px #2b3634;
+  --form-shadow-focus: inset 1px 1px 7px #bdbf73;
+  --avatar-shadow: 1px 1px 10px #593f42;
+}
+
+[data-theme=sombre] {
+  --page-bg-overlay: rgba(0, 0, 0, 0.38);
+  --bg-color: #1a1f1e;
+  --layout-bg-color: rgba(26, 31, 30, 0.95);
+  --elements-bg-color: rgba(45, 55, 52, 0.6);
+  --brown-color: #e8ddd5;
+  --dark-text-color: rgba(232, 221, 213, 0.9);
+  --dark-text-color-footer: rgb(200, 190, 180);
+  --dark-text-color-active: rgba(232, 221, 213, 0.6);
+  --secondary-text-color: #b8c4c1;
+  --btnAuthor-bg: rgba(189, 171, 102, 0.7);
+  --btnCancel-bg: rgba(150, 130, 95, 0.7);
+  --btnAdd-bg: rgba(108, 148, 106, 0.7);
+  --btnEdit-bg: rgba(255, 165, 115, 0.7);
+  --btnAlert-bg: rgba(117, 40, 33, 0.925);
+  --disconnect-color: rgba(255, 100, 85, 0.7);
+  --btnAlertHover-color: rgba(117, 40, 33, 0.925);
+  --disconnectHover-color: rgba(255, 100, 85, 0.85);
+  --search-bg-color: rgba(60, 75, 72, 0.8);
+  --hover-pagination-color: rgba(80, 90, 87, 0.3);
+  --layout-border-color: #3a4542;
+  --card-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+  --button-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+  --form-shadow: inset 1px 1px 8px rgba(0, 0, 0, 0.4);
+  --search-shadow-focus: inset 1px 1px 4px #3a4542;
+  --form-shadow-focus: inset 1px 1px 8px rgba(189, 171, 102, 0.3);
+  --avatar-shadow: 2px 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.btnAdd {
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.4rem;
+  background-color: var(--btnAdd-bg);
+  color: var(--secondary-text-color);
+  border: 1px solid var(--layout-bg-color);
+  border-radius: 2px;
+  box-shadow: var(--button-shadow);
+  transition: background-color 0.3s;
+}
+
+.btnAlert {
+  padding: 1rem 2rem;
+  background-color: var(--btnAlert-bg);
+  color: var(--secondary-text-color);
+  border: none;
+  border: 1px solid var(--layout-bg-color);
+  border-radius: 2px;
+  box-shadow: var(--button-shadow);
+  transition: background-color 0.3s;
+}
+
+.btnRemove {
+  display: block;
+  margin-left: auto;
+  padding: 1rem 2rem;
+  background-color: var(--btnAlert-bg);
+  color: var(--secondary-text-color);
+  border: none;
+  border: 1px solid var(--layout-bg-color);
+  border-radius: 2px;
+  box-shadow: var(--button-shadow);
+  transition: background-color 0.3s;
+}
+
+.btnEditVol {
+  padding: 1rem 2rem;
+  background-color: var(--btnEdit-bg);
+  font-family: "Atkinson Hyperlegible", sans-serif;
+  color: var(--secondary-text-color);
+  border: none;
+  border-radius: 2px;
+  border: 1px solid var(--layout-bg-color);
+  box-shadow: var(--button-shadow);
+  transition: background-color 0.3s;
+}
+
+.btnContainer {
+  display: flex;
+  justify-content: flex-end;
+}
+.btnContainer .btnReadMore {
+  padding: 0.5rem 1rem;
+  margin-top: 1rem;
+  background-color: transparent;
+  color: var(--secondary-text-color);
+  border: 1px solid transparent;
+  transition: color 0.3s;
+}
+
+.returnBtn {
+  width: 6vw;
+  height: 4vh;
+  padding: 0.5rem 1rem;
+  background-color: transparent;
+  color: var(--secondary-text-color);
+  border: 1px solid transparent;
+  transition: color 0.3s;
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal {
+  background-color: var(--secondary-text-color);
+  padding: 2rem;
+  border-radius: 1px;
+  border: 1px solid var(--layout-border-color);
+  box-shadow: var(--card-shadow);
+  text-align: center;
+  max-width: 90vw;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.btnCancel {
+  padding: 0.8rem 2rem;
+  background-color: var(--btnCancel-bg);
+  color: var(--secondary-text-color);
+  border: 1px solid var(--layout-bg-color);
+  border-radius: 2px;
+  box-shadow: var(--button-shadow);
+}
+
+.themeToggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.themeToggle .toggleSwitch {
+  width: 50px;
+  height: 24px;
+  background: #ccc;
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s ease-in-out;
+}
+.themeToggle .toggleSwitch.dark {
+  background: #333;
+}
+.themeToggle .toggleSwitch.dark .toggleSlider {
+  transform: translateX(26px);
+}
+.themeToggle .toggleSwitch .toggleSlider {
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  transition: transform 0.3s ease-in-out;
+}
+.themeToggle .dark .toggleSlider {
+  transform: translateX(26px);
+}
+
+@media screen and (min-width: 1024px) {
+  .btn,
+  .btnAlert,
+  .btnTrash,
+  .btnEdit {
+    font-size: 1.3rem;
+    padding: 0.5rem 1rem;
+  }
+}
+@media screen and (min-width: 1024px) {
+  .returnBtn {
+    font-size: 1.4rem;
+    cursor: pointer;
+  }
+  .returnBtn:hover {
+    font-size: 1.5rem;
+    border-left: 1px solid var(--dark-text-color);
+    border-right: 1px solid var(--dark-text-color);
+    color: var(--dark-text-color);
+  }
+  .btnAdd {
+    cursor: pointer;
+    font-size: 1.4rem;
+    color: var(--secondary-text-color);
+    transition: opacity 0.3s, background-color 0.3s;
+  }
+  .btnAdd:hover {
+    background-color: transparent;
+    color: var(--dark-text-color);
+  }
+  .btnAlert {
+    cursor: pointer;
+    font-size: 1.4rem;
+    color: var(--secondary-text-color);
+    border: 1px solid var(--layout-bg-color);
+  }
+  .btnAlert:hover {
+    background-color: transparent;
+    color: var(--btnAlertHover-color);
+    border: 1px solid var(--btnAlertHover-color);
+  }
+  .btnRemove {
+    cursor: pointer;
+    font-size: 1.4rem;
+    color: var(--secondary-text-color);
+    border: 1px solid var(--layout-bg-color);
+  }
+  .btnRemove:hover {
+    background-color: transparent;
+    color: var(--btnAlertHover-color);
+    border: 1px solid var(--btnAlertHover-color);
+  }
+  .btnContainer .btnReadMore {
+    cursor: pointer;
+    width: 8vw;
+    height: 4vh;
+    font-size: 1.4rem;
+  }
+  .btnContainer .btnReadMore:hover {
+    font-size: 1.5rem;
+    border-left: 1px solid var(--dark-text-color);
+    border-right: 1px solid var(--dark-text-color);
+    color: var(--dark-text-color);
+  }
+  .btnEditVol {
+    cursor: pointer;
+    color: var(--secondary-text-color);
+  }
+  .btnEditVol:hover {
+    background-color: transparent;
+    color: var(--dark-text-color);
+  }
+  .btnCancel {
+    cursor: pointer;
+  }
+  .btnCancel:hover {
+    background-color: transparent;
+    color: var(--dark-text-color);
+  }
+}

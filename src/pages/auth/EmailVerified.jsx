@@ -1,7 +1,7 @@
 import { useSearchParams } from "react-router-dom";
 
 import { useTitle } from "../../hooks/useTitle";
-import styles from "../../assets/style/scss/Auth.module.scss";
+import styles from "../../assets/style/css/Auth.module.css";
 
 export function EmailVerified() {
   const [searchParams] = useSearchParams();

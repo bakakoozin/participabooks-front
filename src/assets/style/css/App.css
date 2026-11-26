@@ -1,0 +1,131 @@
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+:root {
+  --page-bg-overlay: rgba(0, 0, 0, 0);
+  --btnAuthor-bg: rgba(167, 155, 90, 0.6);
+  --btnCancel-bg: rgba(133, 117, 84, 0.6);
+  --btnAdd-bg: rgba(96, 131, 94, 0.6);
+  --btnEdit-bg: rgba(242, 153, 102, 0.6);
+  --bg-color: #4b5e5b;
+  --layout-bg-color: rgba(75, 94, 91, 0.85);
+  --elements-bg-color: rgba(75, 94, 91, 0.4);
+  --hover-pagination-color: rgba(92, 95, 95, 0.1);
+  --brown-color: #593f42;
+  --btnAlert-bg: rgba(242, 76, 61, 0.6);
+  --disconnectHover-color: rgba(223, 43, 26, 0.6);
+  --disconnect-color: rgba(242, 76, 61, 0.8);
+  --btnAlertHover-color: rgba(117, 37, 30, 0.925);
+  --dark-text-color: rgba(42, 39, 39, 0.8);
+  --dark-text-color-footer: rgb(30, 29, 29);
+  --dark-text-color-active:rgba(42, 39, 39, 0.5);
+  --secondary-text-color: #f4f4f4;
+  --search-bg-color: rgba(244, 244, 244, 0.5);
+  --layout-border-color: #2b3634;
+  --card-shadow: 0 3px 5px rgba(0, 0, 0, 0.5);
+  --button-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+  --form-shadow: inset 1px 1px 7px rgba(0, 0, 0, 0.5);
+  --search-shadow-focus: inset 1px 1px 3px #2b3634;
+  --form-shadow-focus: inset 1px 1px 7px #bdbf73;
+  --avatar-shadow: 1px 1px 10px #593f42;
+}
+
+[data-theme=sombre] {
+  --page-bg-overlay: rgba(0, 0, 0, 0.38);
+  --bg-color: #1a1f1e;
+  --layout-bg-color: rgba(26, 31, 30, 0.95);
+  --elements-bg-color: rgba(45, 55, 52, 0.6);
+  --brown-color: #e8ddd5;
+  --dark-text-color: rgba(232, 221, 213, 0.9);
+  --dark-text-color-footer: rgb(200, 190, 180);
+  --dark-text-color-active: rgba(232, 221, 213, 0.6);
+  --secondary-text-color: #b8c4c1;
+  --btnAuthor-bg: rgba(189, 171, 102, 0.7);
+  --btnCancel-bg: rgba(150, 130, 95, 0.7);
+  --btnAdd-bg: rgba(108, 148, 106, 0.7);
+  --btnEdit-bg: rgba(255, 165, 115, 0.7);
+  --btnAlert-bg: rgba(117, 40, 33, 0.925);
+  --disconnect-color: rgba(255, 100, 85, 0.7);
+  --btnAlertHover-color: rgba(117, 40, 33, 0.925);
+  --disconnectHover-color: rgba(255, 100, 85, 0.85);
+  --search-bg-color: rgba(60, 75, 72, 0.8);
+  --hover-pagination-color: rgba(80, 90, 87, 0.3);
+  --layout-border-color: #3a4542;
+  --card-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+  --button-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+  --form-shadow: inset 1px 1px 8px rgba(0, 0, 0, 0.4);
+  --search-shadow-focus: inset 1px 1px 4px #3a4542;
+  --form-shadow-focus: inset 1px 1px 8px rgba(189, 171, 102, 0.3);
+  --avatar-shadow: 2px 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  font-family: "Candara";
+  background-image: linear-gradient(var(--page-bg-overlay), var(--page-bg-overlay)), url("./pbooks-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Atkinson Hyperlegible", sans-serif;
+  color: var(--brown-color);
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  max-width: 1440px;
+  height: 100vh;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  padding-bottom: 2rem;
+  color: var(--brown-color);
+}
+
+button {
+  font-family: "Atkinson Hyperlegible", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+
+:root {
+  --header-height: 8rem;
+}
+@media screen and (min-width: 768px) {
+  :root {
+    --header-height: 5rem;
+  }
+  :root .container {
+    min-height: 92.9vh;
+  }
+}
+@media screen and (min-width: 1024px) {
+  :root {
+    --header-height: 8rem;
+  }
+  :root .container {
+    min-height: 100vh;
+  }
+}

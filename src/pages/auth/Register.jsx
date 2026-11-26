@@ -7,7 +7,7 @@ import { useTitle } from "../../hooks/useTitle";
 import { apiFetch } from "../../auth/oidc";
 import { solveRegistrationChallenge } from "../../auth/proofOfWork";
 
-import styles from "../../assets/style/scss/Auth.module.scss";
+import styles from "../../assets/style/css/Auth.module.css";
 
 const pseudoRegex = /^[a-zA-Z0-9_]{3,}$/; // Au moins 3 caractères, lettres, chiffres et underscores
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Format d'email basique

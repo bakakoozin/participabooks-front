@@ -7,7 +7,7 @@ import { toast } from "react-toastify";
 import { API_URL } from "../../utils/constants";
 import { useTitle } from "../../hooks/useTitle";
 
-import styles from "../../assets/style/scss/Form.module.scss";
+import styles from "../../assets/style/css/Form.module.css";
 
 export function EditWork() {
   const navigate = useNavigate();

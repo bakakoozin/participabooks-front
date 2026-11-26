@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 import { useTitle } from "../../hooks/useTitle";
 import { startLogin } from "../../auth/oidc";
 
-import styles from "../../assets/style/scss/Auth.module.scss";
+import styles from "../../assets/style/css/Auth.module.css";
 
 export function Login() {
   const [message, setMessage] = useState("");

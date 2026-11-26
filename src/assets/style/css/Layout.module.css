@@ -1,0 +1,352 @@
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+:root {
+  --page-bg-overlay: rgba(0, 0, 0, 0);
+  --btnAuthor-bg: rgba(167, 155, 90, 0.6);
+  --btnCancel-bg: rgba(133, 117, 84, 0.6);
+  --btnAdd-bg: rgba(96, 131, 94, 0.6);
+  --btnEdit-bg: rgba(242, 153, 102, 0.6);
+  --bg-color: #4b5e5b;
+  --layout-bg-color: rgba(75, 94, 91, 0.85);
+  --elements-bg-color: rgba(75, 94, 91, 0.4);
+  --hover-pagination-color: rgba(92, 95, 95, 0.1);
+  --brown-color: #593f42;
+  --btnAlert-bg: rgba(242, 76, 61, 0.6);
+  --disconnectHover-color: rgba(223, 43, 26, 0.6);
+  --disconnect-color: rgba(242, 76, 61, 0.8);
+  --btnAlertHover-color: rgba(117, 37, 30, 0.925);
+  --dark-text-color: rgba(42, 39, 39, 0.8);
+  --dark-text-color-footer: rgb(30, 29, 29);
+  --dark-text-color-active:rgba(42, 39, 39, 0.5);
+  --secondary-text-color: #f4f4f4;
+  --search-bg-color: rgba(244, 244, 244, 0.5);
+  --layout-border-color: #2b3634;
+  --card-shadow: 0 3px 5px rgba(0, 0, 0, 0.5);
+  --button-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+  --form-shadow: inset 1px 1px 7px rgba(0, 0, 0, 0.5);
+  --search-shadow-focus: inset 1px 1px 3px #2b3634;
+  --form-shadow-focus: inset 1px 1px 7px #bdbf73;
+  --avatar-shadow: 1px 1px 10px #593f42;
+}
+
+[data-theme=sombre] {
+  --page-bg-overlay: rgba(0, 0, 0, 0.38);
+  --bg-color: #1a1f1e;
+  --layout-bg-color: rgba(26, 31, 30, 0.95);
+  --elements-bg-color: rgba(45, 55, 52, 0.6);
+  --brown-color: #e8ddd5;
+  --dark-text-color: rgba(232, 221, 213, 0.9);
+  --dark-text-color-footer: rgb(200, 190, 180);
+  --dark-text-color-active: rgba(232, 221, 213, 0.6);
+  --secondary-text-color: #b8c4c1;
+  --btnAuthor-bg: rgba(189, 171, 102, 0.7);
+  --btnCancel-bg: rgba(150, 130, 95, 0.7);
+  --btnAdd-bg: rgba(108, 148, 106, 0.7);
+  --btnEdit-bg: rgba(255, 165, 115, 0.7);
+  --btnAlert-bg: rgba(117, 40, 33, 0.925);
+  --disconnect-color: rgba(255, 100, 85, 0.7);
+  --btnAlertHover-color: rgba(117, 40, 33, 0.925);
+  --disconnectHover-color: rgba(255, 100, 85, 0.85);
+  --search-bg-color: rgba(60, 75, 72, 0.8);
+  --hover-pagination-color: rgba(80, 90, 87, 0.3);
+  --layout-border-color: #3a4542;
+  --card-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+  --button-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+  --form-shadow: inset 1px 1px 8px rgba(0, 0, 0, 0.4);
+  --search-shadow-focus: inset 1px 1px 4px #3a4542;
+  --form-shadow-focus: inset 1px 1px 8px rgba(189, 171, 102, 0.3);
+  --avatar-shadow: 2px 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.logo {
+  width: 20vw;
+  display: flex;
+  align-items: center;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px);
+  z-index: 900;
+  transition: opacity 0.3s ease;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  height: 6vh;
+  padding: 0 1rem;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--layout-bg-color);
+  border-bottom: solid 1px var(--bg-color);
+  box-shadow: 0 4px 5px var(--bg-color);
+  color: var(--secondary-text-color);
+  font-family: "Atkinson Hyperlegible", sans-serif;
+  transition: opacity 0.5s ease;
+}
+.header .navLinks {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 90vw;
+  height: 80vh;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  background-color: var(--layout-bg-color);
+  text-transform: uppercase;
+  font-size: 2.5rem;
+  font-weight: 500;
+  pointer-events: none;
+  z-index: 1000;
+  box-shadow: var(--card-shadow);
+  border-radius: 0 0 1px 0;
+}
+.header .navLinks button {
+  border: none;
+  background-color: transparent;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--disconnect-color);
+  font-size: 2.5rem;
+  font-weight: 900;
+  border-bottom: solid 1px var(--secondary-text-color);
+  opacity: 0.8;
+  width: 100%;
+}
+.header .navLinks .legalLinkContainer {
+  padding-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 1rem;
+  font-weight: 500;
+}
+.header .navLinks .legalLinkContainer a {
+  background-color: transparent;
+  border-bottom: solid 1px var(--secondary-text-color);
+}
+.header .navLinks a {
+  color: var(--secondary-text-color);
+  border-bottom: solid 1px var(--secondary-text-color);
+  font-weight: 500;
+  opacity: 0.9;
+  width: 100%;
+}
+.header .navLinks a.active {
+  color: var(--dark-text-color-active);
+}
+.header .navLinks.active {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-auto-rows: min-content;
+  justify-items: center;
+  align-items: start;
+  row-gap: 2rem;
+  padding: 6rem 1rem 2rem;
+  max-height: 80vh;
+  overflow-y: auto;
+  z-index: 1000;
+  opacity: 1;
+  pointer-events: auto;
+}
+.header .navLinks.active .closeMenu {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  width: auto;
+  padding: 0;
+  font-size: 3rem;
+  color: var(--secondary-text-color);
+  opacity: 0.6;
+  box-shadow: none;
+  z-index: 1100;
+  border: none;
+}
+.header .navLinks .adminLink {
+  color: var(--secondary-text-color);
+}
+.header .navLinks .adminLink.active {
+  color: var(--btnEdit-bg);
+}
+.header .burgerMenu {
+  display: block;
+  padding-left: 1rem;
+  font-size: 3rem;
+  color: var(--layout-border-color);
+}
+.header .userInfos {
+  display: flex;
+  align-items: center;
+  padding-right: 1rem;
+  font-size: 3rem;
+}
+.header .userInfos img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.header .userInfos p {
+  font-size: 1.6rem;
+  margin-right: 1rem;
+}
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 40px;
+  text-align: center;
+  padding: 10px;
+  background-color: var(--layout-bg-color);
+  border-top: solid 1px rgba(92, 102, 100, 0.5);
+  box-shadow: 0 -1px 4px rgba(92, 102, 100, 0.5);
+  color: var(--secondary-text-color);
+}
+.footer .footerLinkContainer,
+.footer .footerBtnReturnWrapper {
+  display: none;
+}
+
+@media screen and (min-width: 768px) {
+  .header {
+    height: 8vh;
+  }
+  .header .logo {
+    order: 2;
+  }
+  .header .userInfos {
+    order: 3;
+  }
+  .header .burgerMenu {
+    display: none;
+  }
+  .header .navLinks {
+    order: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: static;
+    width: auto;
+    height: auto;
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+    background-color: transparent;
+    box-shadow: none;
+    gap: 1rem;
+    font-size: 1.8rem;
+  }
+  .header .navLinks .legalLinkContainer {
+    display: none;
+  }
+  .header .navLinks a,
+  .header .navLinks button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 1rem;
+    padding: 0.5rem;
+    border: none;
+  }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 6vh;
+    opacity: 0.8;
+  }
+  .footer .footerLinkContainer,
+  .footer .footerBtnReturnWrapper {
+    display: flex;
+  }
+  .footer .footerLinkContainer {
+    margin-right: 1rem;
+  }
+  .footer .footerLinkContainer a {
+    color: var(--secondary-text-color);
+    padding-left: 2rem;
+  }
+  .footer .footerLinkContainer a.active {
+    color: var(--dark-text-color);
+  }
+}
+@media screen and (min-width: 1024px) {
+  .header {
+    height: 7vh;
+  }
+  .header .navLinks a:hover {
+    border-left: 1px solid var(--dark-text-color);
+    border-right: 1px solid var(--dark-text-color);
+    color: var(--dark-text-color);
+  }
+  .header .navLinks a.active {
+    color: var(--dark-text-color-active);
+    font-size: 1.7rem;
+  }
+  .header button {
+    cursor: pointer;
+  }
+  .header button:hover {
+    border-left: 2px solid var(--disconnect-color);
+    border-right: 2px solid var(--disconnect-color);
+  }
+  .header .navLinks a,
+  .header .navLinks button {
+    max-width: none;
+    width: 12vw;
+    font-size: 1.6rem;
+  }
+  .header .navLinks a:hover,
+  .header .navLinks button:hover {
+    font-size: 1.7rem;
+  }
+  .header .adminLink {
+    color: var(--secondary-text-color);
+  }
+  .header .adminLink.active {
+    color: var(--orange-color);
+    font-size: 1.7rem;
+  }
+  .header .userInfos {
+    font-size: 4.5rem;
+  }
+  .header .userInfos img {
+    width: 50px;
+    height: 50px;
+  }
+  .header .userInfos p {
+    font-size: 2.4rem;
+  }
+  .logo {
+    width: 10vw;
+  }
+  .footer .footerLinkContainer {
+    margin-right: 1rem;
+  }
+  .footer .footerLinkContainer a {
+    padding: 0 2rem;
+    gap: 1rem;
+    border: 1px solid transparent;
+  }
+  .footer .footerLinkContainer a:hover {
+    border-left: 1px solid var(--dark-text-color);
+    border-right: 1px solid var(--dark-text-color);
+    color: var(--dark-text-color-footer);
+  }
+  .footer .footerLinkContainer a.active {
+    color: var(--dark-text-color-active);
+  }
+}

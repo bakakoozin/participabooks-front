@@ -6,7 +6,7 @@ import { useCanEditVolume } from "../../hooks/useCanEditVolume";
 import { ConfirmModal } from "./ConfirmModal";
 import { API_URL } from "../../utils/constants";
 
-import styles from "../../assets/style/scss/Button.module.scss";
+import styles from "../../assets/style/css/Button.module.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
 

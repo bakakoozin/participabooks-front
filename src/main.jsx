@@ -4,7 +4,7 @@ import { Provider } from "react-redux"
 import store from "./app/store.js";
 import App from "./App.jsx";
 import { installApiAuthInterceptor } from "./auth/oidc.js";
-import "./assets/style/scss/App.scss";
+import "./assets/style/css/App.css";
 
 installApiAuthInterceptor();
 

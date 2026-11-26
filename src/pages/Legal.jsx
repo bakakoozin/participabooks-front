@@ -2,7 +2,7 @@
 import { useTitle } from "../hooks/useTitle";
 
 import { useMetaDescription } from "../hooks/useMetaDescription";
-import styles from "../assets/style/scss/Pages.module.scss";
+import styles from "../assets/style/css/Pages.module.css";
 
 export function Legal() {
   useTitle("Mentions Légales");

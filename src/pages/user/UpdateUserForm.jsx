@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useTitle } from "../../hooks/useTitle";
 import { openAccountManagement } from "../../auth/oidc";
 
-import styles from "../../assets/style/scss/Form.module.scss";
+import styles from "../../assets/style/css/Form.module.css";
 
 export function UpdateUserForm() {
   const navigate = useNavigate();

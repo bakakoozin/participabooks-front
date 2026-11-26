@@ -4,7 +4,7 @@ import PropTypes from "prop-types";
 
 import { useCanEditVolume } from "../../hooks/useCanEditVolume";
 
-import styles from "../../assets/style/scss/Button.module.scss";
+import styles from "../../assets/style/css/Button.module.css";
 
 const ButtonCreateVolume = ({ item, ariaLabel }) => {
   const navigate = useNavigate();

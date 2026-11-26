@@ -2,7 +2,7 @@ import { useSearchParams } from "react-router-dom";
 import PropTypes from "prop-types";
 import { useMemo } from "react";
 
-import styles from "../assets/style/scss/Pagination.module.scss";
+import styles from "../assets/style/css/Pagination.module.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faAnglesLeft,

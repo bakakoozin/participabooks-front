@@ -2,7 +2,7 @@ import { NavLink, useLocation } from "react-router-dom";
 
 import { ButtonReturn } from "../components/UI/ButtonReturn";
 
-import styles from "../assets/style/scss/Layout.module.scss";
+import styles from "../assets/style/css/Layout.module.css";
 
 export function Footer() {
   const location = useLocation();

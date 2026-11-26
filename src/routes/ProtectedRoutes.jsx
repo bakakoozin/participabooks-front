@@ -1,7 +1,7 @@
 import { useSelector } from "react-redux";
 import PropTypes from "prop-types";
 
-import styles from "../assets/style/scss/Form.module.scss";
+import styles from "../assets/style/css/Form.module.css";
 
 export function ProtectedRoute({ children }) {
 
