@@ -54,11 +54,14 @@
 
     .work {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(1, 1fr));
+      grid-template-columns: minmax(0, 1fr);
       gap: 2rem;
     }
 
     .workCard {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 3;
       background: var(--elements-bg-color);
       padding: 1.5rem;
       border-radius: $card-radius;
@@ -67,8 +70,14 @@
       color: var(--brown-color);
       text-align: center;
 
+      figure {
+        margin: 1rem 0;
+      }
+
       img {
-        width: 95%;
+        width: 100%;
+        height: 300px;
+        object-fit: contain;
       }
     }
   }
@@ -144,11 +153,6 @@
         padding: 0 1.2rem 2rem 1.2rem;
       }
 
-      .workCard {
-        img {
-          width: 95%;
-        }
-      }
     }
   }
 }

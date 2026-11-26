@@ -70,9 +70,11 @@
 
   .volumeCard {
     flex: 0 0 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    width: 100%;
+    box-sizing: border-box;
     padding: 1rem;
     background-color: var(--elements-bg-color);
     border-radius: $card-radius;
@@ -85,12 +87,16 @@
       justify-content: center;
 
       img {
-        width: 95%;
+        width: 100%;
+        height: 300px;
+        object-fit: contain;
       }
     }
 
     .volumeCardFooter {
       padding: 0 2rem;
+      display: flex;
+      flex-direction: column;
 
       .isbn {
         font-size: $font-sm;
@@ -117,6 +123,7 @@
     flex-direction: column;
     gap: $gap;
     padding: 2rem 0;
+    margin-top: auto;
   }
 }
 
@@ -128,7 +135,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(40vw, 1fr));
       gap: $gap-lg;
-      justify-items: center;
+      align-items: stretch;
     }
 
     .workInfos {
