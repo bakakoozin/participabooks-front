@@ -1,7 +1,7 @@
 import { useSelector } from "react-redux";
 import PropTypes from "prop-types";
 
-import styles from "../../assets/style/scss/Button.module.scss";
+import styles from "../../assets/style/css/Button.module.css";
 
 export function ButtonSelectStatus({ item, onStatusUpdate }) {
   const { infos } = useSelector((state) => state.auth);

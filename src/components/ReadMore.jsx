@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import { useState } from "react";
 
-import styles from "../assets/style/scss/Button.module.scss";
+import styles from "../assets/style/css/Button.module.css";
 
 //
 const ReadMore = ({ text, maxLength = 100 }) => {

@@ -15,7 +15,7 @@ import { ButtonReturn } from "../components/UI/ButtonReturn";
 import { ReadMore } from "../components/ReadMore";
 import { Img } from "../components/Img";
 
-import styles from "../assets/style/scss/Work.module.scss";
+import styles from "../assets/style/css/Work.module.css";
 
 export function Work() {
   const { id } = useParams();

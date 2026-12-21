@@ -1,5 +1,5 @@
 import PropTypes from "prop-types";
-import styles from "../../assets/style/scss/Button.module.scss";
+import styles from "../../assets/style/css/Button.module.css";
 
 // Modal de validation de suppression
 export function ConfirmModal({ message, onConfirm, onCancel }) {

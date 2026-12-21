@@ -9,7 +9,7 @@ import { useTitle } from "../../hooks/useTitle";
 import { ConfirmModal } from "../../components/UI/ConfirmModal";
 import { Pagination } from "../../components/Pagination";
 
-import styles from "../../assets/style/scss/Admin.module.scss";
+import styles from "../../assets/style/css/Admin.module.css";
 
 export function AdminDashboard() {
   const [users, setUsers] = useState([]);

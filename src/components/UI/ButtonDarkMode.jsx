@@ -3,7 +3,7 @@ import { useDispatch } from "react-redux";
 
 import { API_URL } from "../../utils/constants";
 
-import styles from "../../assets/style/scss/Button.module.scss";
+import styles from "../../assets/style/css/Button.module.css";
 import { useSelector } from "react-redux";
 import { setTheme } from "../../features/authSlice";
 

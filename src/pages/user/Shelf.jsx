@@ -11,7 +11,7 @@ import { scrollSlider } from "../../utils/slider";
 import { Img } from "../../components/Img";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import styles from "../../assets/style/scss/Library.module.scss";
+import styles from "../../assets/style/css/Library.module.css";
 import {
   faChevronLeft,
   faChevronRight,

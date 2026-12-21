@@ -7,7 +7,7 @@ import { useTitle } from "../../hooks/useTitle";
 import { API_URL } from "../../utils/constants";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import styles from "../../assets/style/scss/Form.module.scss";
+import styles from "../../assets/style/css/Form.module.css";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 
 const isbnRegex = /^\d{13}$/;

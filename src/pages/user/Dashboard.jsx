@@ -11,7 +11,7 @@ import { API_URL } from "../../utils/constants";
 import { ThemeToggle } from "../../components/UI/ButtonDarkMode";
 import { FormAvatar } from "../../components/FormAvatar";
 
-import styles from "../../assets/style/scss/Dashboard.module.scss";
+import styles from "../../assets/style/css/Dashboard.module.css";
 
 export function Dashboard() {
   const dispatch = useDispatch();
