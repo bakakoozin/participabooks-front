@@ -3,7 +3,8 @@ import { API_URL } from "../utils/constants";
 const issuer = (import.meta.env.VITE_ZITADEL_ISSUER || "").replace(/\/$/, "");
 const clientId = import.meta.env.VITE_ZITADEL_CLIENT_ID || "";
 const redirectUri = import.meta.env.VITE_ZITADEL_REDIRECT_URI || `${window.location.origin}/auth/callback`;
-const scopes = `openid profile email offline_access urn:zitadel:iam:org:projects:roles urn:zitadel:iam:org:project:id:${import.meta.env.VITE_ZITADEL_PROJECT_ID || clientId}:aud`;
+const orgScope = import.meta.env.VITE_ZITADEL_ORG_ID ? ` urn:zitadel:iam:org:id:${import.meta.env.VITE_ZITADEL_ORG_ID}` : "";
+const scopes = `openid profile email offline_access urn:zitadel:iam:org:projects:roles urn:zitadel:iam:org:project:id:${import.meta.env.VITE_ZITADEL_PROJECT_ID || clientId}:aud${orgScope}`;
 const storagePrefix = "pbooks.oidc.";
 
 const key = (name) => `${storagePrefix}${name}`;

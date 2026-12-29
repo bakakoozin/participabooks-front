@@ -7,6 +7,7 @@ Configurer ces variables dans `.env` :
 ```dotenv
 VITE_ZITADEL_ISSUER=https://<votre-instance-zitadel>
 VITE_ZITADEL_CLIENT_ID=<client-id-public>
+VITE_ZITADEL_ORG_ID=<organisation-id>
 VITE_ZITADEL_PROJECT_ID=<project-id>
 VITE_ZITADEL_REDIRECT_URI=http://localhost:5173/auth/callback
 VITE_ZITADEL_ACCOUNT_URL=https://<votre-instance-zitadel>/ui/console/users/me
