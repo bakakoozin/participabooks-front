@@ -232,7 +232,7 @@ export function AdminDashboard() {
               <td className={styles.hideMobile}>
                 {new Date(created_at).toLocaleDateString()}
               </td>
-              <td>{role}</td>
+              <td>{role || "Non attribué"}</td>
               <td>{status}</td>
               <td>
                 <div className={styles.actions}>
@@ -241,9 +241,10 @@ export function AdminDashboard() {
                   ) : (
                     <>
                       <select
-                        value={role}
+                        value={role || ""}
                         onChange={(e) => updateRole(id, e.target.value)}
                       >
+                        <option value="" disabled>Non attribué</option>
                         <option value="user">Utilisateur</option>
                         <option value="moderator">Modérateur</option>
                         <option value="admin">Admin</option>

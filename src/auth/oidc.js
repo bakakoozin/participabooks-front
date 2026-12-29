@@ -3,7 +3,7 @@ import { API_URL } from "../utils/constants";
 const issuer = (import.meta.env.VITE_ZITADEL_ISSUER || "").replace(/\/$/, "");
 const clientId = import.meta.env.VITE_ZITADEL_CLIENT_ID || "";
 const redirectUri = import.meta.env.VITE_ZITADEL_REDIRECT_URI || `${window.location.origin}/auth/callback`;
-const scopes = `openid profile email offline_access urn:zitadel:iam:org:project:id:${import.meta.env.VITE_ZITADEL_PROJECT_ID || clientId}:aud`;
+const scopes = `openid profile email offline_access urn:zitadel:iam:org:projects:roles urn:zitadel:iam:org:project:id:${import.meta.env.VITE_ZITADEL_PROJECT_ID || clientId}:aud`;
 const storagePrefix = "pbooks.oidc.";
 
 const key = (name) => `${storagePrefix}${name}`;
@@ -58,7 +58,7 @@ export async function startLogin() {
   const currentPath = `${window.location.pathname}${window.location.search}`;
   sessionStorage.setItem(key("state"), state);
   sessionStorage.setItem(key("verifier"), verifier);
-  sessionStorage.setItem(key("return_to"), currentPath === "/auth/login" ? "/" : currentPath);
+  sessionStorage.setItem(key("return_to"), window.location.pathname === "/auth/login" ? "/" : currentPath);
   const params = new URLSearchParams({
     client_id: clientId,
     redirect_uri: redirectUri,
